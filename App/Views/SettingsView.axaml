@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.SettingsView" x:DataType="vm:SettingsViewModel" >
+  <ScrollViewer>
+    <StackPanel MaxWidth="680" HorizontalAlignment="Left" Spacing="16">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+        <TextBlock Classes="heading" Text="Настройки"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBlock Text="Тёмная тема" VerticalAlignment="Center"/>
+          <ToggleSwitch Name="ThemeSwitch" AutomationProperties.Name="Тёмная тема" MinWidth="0"
+                        OnContent="" OffContent="" IsChecked="{Binding DarkTheme, Mode=TwoWay}"/>
+        </StackPanel>
+      </Grid>
+      <Border Classes="card" Padding="18">
+        <StackPanel Spacing="13">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <a:Glyph Kind="cloud" Size="24" Foreground="{DynamicResource AccentBrush}"/>
+            <TextBlock Text="Яндекс Диск" Classes="label" FontSize="20"/>
+          </StackPanel>
+          <TextBlock Text="{Binding Detail}" Classes="hint"/>
+          <Button Content="Отменить вход" Command="{Binding CancelSignIn}" IsVisible="{Binding Waiting}"/>
+          <StackPanel IsVisible="{Binding Connected}" Spacing="14">
+            <TextBlock Text="{Binding Account}" TextWrapping="Wrap"/>
+            <Button Classes="primary" Command="{Binding Sync}" Content="Синхронизировать"/>
+            <Button Classes="danger" Command="{Binding Disconnect}" Content="Отключить Диск"/>
+          </StackPanel>
+          <StackPanel IsVisible="{Binding ShowMethods}" Spacing="12" IsEnabled="{Binding !Checking}">
+            <Border CornerRadius="10" Background="{DynamicResource SegmentBrush}" Padding="3" MaxWidth="320" HorizontalAlignment="Left">
+              <UniformGrid Columns="2" Width="250">
+                <Button Classes="segment" Classes.active="{Binding !WebDav}" Content="Яндекс OAuth" Command="{Binding ChooseOAuth}"/>
+                <Button Classes="segment" Classes.active="{Binding WebDav}" Content="WebDAV" Command="{Binding ChooseDav}"/>
+              </UniformGrid>
+            </Border>
+            <v:OAuthView IsVisible="{Binding !WebDav}"/>
+            <v:WebDavView IsVisible="{Binding WebDav}"/>
+          </StackPanel>
+          <CheckBox Content="Автосинхронизация" IsChecked="{Binding Automatic, Mode=TwoWay}"/>
+          <TextBlock Classes="hint" Text="При запуске, через 12 секунд после изменений и каждые 3 минуты, пока приложение активно. Передаются изменения в индексе и файлах папок. JSON на Диске хранится без дополнительного шифрования."/>
+        </StackPanel>
+      </Border>
+      <Border Background="{DynamicResource PanelBrush}" Padding="18" CornerRadius="14">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="label" Text="Напоминания" FontSize="17"/>
+          <TextBlock Classes="hint" Text="{Binding ReminderHint}"/>
+        </StackPanel>
+      </Border>
+      <TextBlock Classes="label" Text="Локальная папка"/>
+      <TextBlock Classes="hint" Text="{Binding Folder}"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

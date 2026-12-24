@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.OAuthView" x:DataType="vm:SettingsViewModel" >
+  <StackPanel Spacing="12">
+    <TextBlock Classes="hint" Text="Войдите через браузер. При подключении задачи, заметки и холсты на устройстве и Диске объединятся."/>
+    <StackPanel IsVisible="{Binding Setup}" Spacing="8">
+      <TextBlock Classes="label" Text="Client ID приложения"/>
+      <TextBox Text="{Binding ClientId, Mode=TwoWay}" PlaceholderText="Client ID"/>
+      <TextBlock Classes="hint" Text="Один Client ID для всех устройств. Секретный ключ не нужен."/>
+      <Button Classes="flat" Command="{Binding ToggleHelp}" Content="Где взять Client ID?"/>
+      <StackPanel Spacing="8" IsVisible="{Binding Help}">
+        <TextBlock Classes="hint" Text="Создайте приложение для авторизации пользователей. В разделе «Веб-сервисы» укажите этот Redirect URI и добавьте доступ к папке приложения на Диске."/>
+        <TextBox Text="{Binding Redirect, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"/>
+        <Button Command="{Binding CopyRedirect}" Content="Скопировать адрес"/>
+        <TextBlock Classes="hint" Text="{Binding Scope}"/>
+        <Button Command="{Binding Register}" Content="Открыть Яндекс OAuth"/>
+      </StackPanel>
+      <TextBlock Classes="hint error" Text="Проверьте Client ID. В нём должно быть 32 символа от 0 до 9 и от a до f." IsVisible="{Binding InvalidId}"/>
+    </StackPanel>
+    <Button Classes="primary" Command="{Binding Connect}" Content="Подключить"/>
+    <Button Classes="flat" Command="{Binding ToggleSetup}" Content="Изменить Client ID" IsVisible="{Binding HasClientId}"/>
+    <Button Command="{Binding ToggleManual}" Content="Ввести токен вручную"/>
+    <StackPanel IsVisible="{Binding Manual}" Spacing="9">
+      <TextBox PasswordChar="●" Text="{Binding Token, Mode=TwoWay}" PlaceholderText="OAuth-токен"/>
+      <Button Classes="primary" Command="{Binding ConnectToken}" Content="Подключить по токену"/>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

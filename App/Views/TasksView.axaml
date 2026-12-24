@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.TasksView" x:DataType="vm:TasksViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.done">
+      <Setter Property="TextDecorations" Value="Strikethrough"/>
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+    </Style>
+    <Style Selector="v|GroupPickerView#Filter"><Setter Property="Width" Value="300"/><Setter Property="HorizontalAlignment" Value="Left"/></Style>
+    <Style Selector="Grid.compact v|GroupPickerView#Filter"><Setter Property="Width" Value="NaN"/><Setter Property="HorizontalAlignment" Value="Stretch"/></Style>
+    <Style Selector="ComboBox#Status"><Setter Property="Width" Value="150"/></Style>
+    <Style Selector="Grid.compact ComboBox#Status"><Setter Property="Width" Value="118"/></Style>
+    <Style Selector="Grid.line TextBlock.time"><Setter Property="MinWidth" Value="113"/></Style>
+    <Style Selector="Grid.compact Grid.line TextBlock.time"><Setter Property="MinWidth" Value="0"/></Style>
+    <Style Selector="Grid.compact Grid#Controls ComboBox"><Setter Property="FontSize" Value="12"/></Style>
+    <Style Selector="Grid.line TextBlock.title"><Setter Property="Grid.Column" Value="1"/></Style>
+    <Style Selector="Grid.line Border.tag"><Setter Property="Grid.Column" Value="3"/><Setter Property="Padding" Value="9,5"/></Style>
+    <Style Selector="Grid.compact Grid.line TextBlock.title">
+      <Setter Property="Grid.Column" Value="0"/><Setter Property="Grid.ColumnSpan" Value="4"/>
+    </Style>
+    <Style Selector="Grid.compact Grid.line TextBlock.time">
+      <Setter Property="Grid.Row" Value="1"/><Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="Grid.compact Grid.line StackPanel.details">
+      <Setter Property="Grid.Row" Value="1"/>
+    </Style>
+    <Style Selector="Grid.compact Grid.line Border.tag">
+      <Setter Property="Grid.Column" Value="1"/><Setter Property="Grid.Row" Value="1"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="6,2"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,Auto,*" Classes.compact="{Binding Compact}" RowSpacing="15">
+    <DockPanel>
+      <Button DockPanel.Dock="Right" Command="{Binding Add}" Classes="primary">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <a:Glyph Kind="plus"/><TextBlock Text="{Binding AddLabel}"/>
+        </StackPanel>
+      </Button>
+      <Button DockPanel.Dock="Right" Command="{Binding Widget.Show}" Classes="icon" Margin="0,0,8,0"
+              ToolTip.Tip="Добавить виджет" AutomationProperties.Name="Добавить виджет">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <a:Glyph Kind="widget"/><TextBlock Text="Виджет" IsVisible="{Binding !Compact}"/>
+        </StackPanel>
+      </Button>
+      <TextBlock Classes="heading" Text="Мои дела"/>
+    </DockPanel>
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Name="Controls" ColumnSpacing="7">
+      <ComboBox Name="Status" HorizontalAlignment="Stretch" Height="40" MinWidth="0" ItemsSource="{Binding States}" SelectedIndex="{Binding State, Mode=TwoWay}"/>
+      <v:GroupPickerView Name="Filter" Grid.Column="1" DataContext="{Binding Categories}"/>
+      <TextBlock Grid.Column="2" Classes="hint" IsVisible="{Binding !Compact}" Text="{Binding Summary}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+    </Grid>
+    <StackPanel Grid.Row="2" IsVisible="{Binding Empty}" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Border Width="66" Height="66" CornerRadius="21" Background="{DynamicResource TintBrush}">
+        <a:Glyph Kind="tasks" Size="34" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <TextBlock Text="{Binding EmptyTitle}" Classes="label" FontSize="19" HorizontalAlignment="Center"/>
+      <Button Content="Добавить задачу" Command="{Binding Add}" Classes="flat" HorizontalAlignment="Center"/>
+    </StackPanel>
+    <ScrollViewer Grid.Row="2" IsVisible="{Binding !Empty}">
+      <ItemsControl ItemsSource="{Binding Days}" Margin="0,0,6,0">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:TaskDay">
+            <StackPanel Margin="0,4,0,18" Spacing="9">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Classes="hint"/>
+                <TextBlock Classes="label" Text="{Binding Date}" FontSize="16"/>
+              </DockPanel>
+              <Border Classes="card">
+                <ItemsControl ItemsSource="{Binding Items}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TaskLine">
+                      <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="13,4">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" MinHeight="48">
+                          <CheckBox IsChecked="{Binding Done, Mode=OneWay}" Command="{Binding Toggle}" AutomationProperties.Name="{Binding Title}"/>
+                          <Button Grid.Column="1" Classes="full" Command="{Binding Edit}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" Classes="line" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="3" VerticalAlignment="Center">
+                              <TextBlock Classes="title" Text="{Binding Title}" Classes.done="{Binding Done}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                              <TextBlock Classes="time" Text="{Binding Time}" FontWeight="Normal" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
+                              <StackPanel Grid.Column="2" Classes="details" IsVisible="{Binding HasDetails}" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <a:Glyph Kind="notes" IsVisible="{Binding HasDescription}" Size="14" Foreground="{DynamicResource MutedBrush}"
+                                         ToolTip.Tip="Есть описание" AutomationProperties.Name="Есть описание"/>
+                                <StackPanel Orientation="Horizontal" Spacing="3" IsVisible="{Binding HasSubtasks}" ToolTip.Tip="Выполнено подзадач">
+                                  <a:Glyph Kind="tasks" Size="14" Foreground="{DynamicResource AccentBrush}"/>
+                                  <TextBlock Text="{Binding Progress}" FontSize="12" Foreground="{DynamicResource AccentBrush}"/>
+                                </StackPanel>
+                              </StackPanel>
+                              <Border Classes="tag" CornerRadius="8" MaxWidth="190" Background="{DynamicResource PanelBrush}" VerticalAlignment="Center" IsVisible="{Binding !!Category}">
+                                <DockPanel>
+                                  <Border Background="{Binding Category.Brush}" Width="10" Height="10" CornerRadius="5" Margin="0,0,6,0"/>
+                                  <TextBlock Text="{Binding Category.Title}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                              </Border>
+                            </Grid>
+                          </Button>
+                          <a:Glyph Grid.Column="2" Kind="bell" Size="16" IsVisible="{Binding Alert}" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

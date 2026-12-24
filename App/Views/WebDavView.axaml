@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.WebDavView" x:DataType="vm:SettingsViewModel" >
+  <StackPanel Spacing="11">
+    <TextBlock Classes="hint" Text="Нужен тариф Яндекс 360 с WebDAV. В Яндекс ID создайте пароль приложения «Файлы WebDAV». Основной пароль аккаунта сюда не вводите."/>
+    <Button Classes="flat" Command="{Binding OpenId}" Content="Открыть Яндекс ID"/>
+    <TextBox Text="{Binding Login, Mode=TwoWay}" PlaceholderText="Логин Яндекса"/>
+    <TextBox PasswordChar="●" Text="{Binding Password, Mode=TwoWay}" PlaceholderText="Пароль приложения"/>
+    <TextBlock Text="Папка на Диске" Classes="label"/>
+    <TextBox Text="{Binding PathOnDisk, Mode=TwoWay}" PlaceholderText="/Assistant-v1"/>
+    <TextBlock Classes="hint" Text="Укажите один путь на всех устройствах. Папка OAuth может находиться в другом месте."/>
+    <TextBlock Classes="hint" Text="При подключении записи на устройстве и Диске объединятся. Проверка не меняет файлы."/>
+    <TextBlock Classes="hint error" Classes.verified="{Binding Verified}" IsVisible="{Binding !!Report}" Text="{Binding Report}"/>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Classes="primary" Command="{Binding ConnectDav}" Content="Подключить"/>
+      <Button Command="{Binding CheckDav}" Content="Проверить"/>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

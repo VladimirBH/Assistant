@@ -1,0 +1,76 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="SystemAccentColor">#6151D6</Color>
+      <SolidColorBrush x:Key="SurfaceBrush" Color="White"/>
+      <SolidColorBrush x:Key="PanelBrush" Color="#F7F8FC"/>
+      <SolidColorBrush x:Key="RaisedBrush" Color="White"/>
+      <SolidColorBrush x:Key="InkBrush" Color="#25263C"/>
+      <SolidColorBrush x:Key="MutedBrush" Color="#686C83"/>
+      <SolidColorBrush x:Key="NavigationBrush" Color="#60637A"/>
+      <SolidColorBrush x:Key="FaintBrush" Color="#9499AF"/>
+      <SolidColorBrush x:Key="LineBrush" Color="#E5E5EF"/>
+      <SolidColorBrush x:Key="SegmentBrush" Color="#F1F2F8"/>
+      <SolidColorBrush x:Key="BrandBrush" Color="#6151D6"/>
+      <SolidColorBrush x:Key="AccentBrush" Color="#6151D6"/>
+      <SolidColorBrush x:Key="TintBrush" Color="#EFEDFF"/>
+      <SolidColorBrush x:Key="SelectionBrush" Color="#EAE7FF"/>
+      <SolidColorBrush x:Key="SelectedDateBrush" Color="#F3F1FF"/>
+      <SolidColorBrush x:Key="WeekendBrush" Color="#FBFAFF"/>
+      <SolidColorBrush x:Key="TaskBrush" Color="#EAE6FF"/>
+      <SolidColorBrush x:Key="TaskInkBrush" Color="#413394"/>
+      <SolidColorBrush x:Key="TaskHoverBrush" Color="#DED7FF"/>
+      <SolidColorBrush x:Key="DoneBrush" Color="#DCF4EB"/>
+      <SolidColorBrush x:Key="SuccessBrush" Color="#13745F"/>
+      <SolidColorBrush x:Key="DoneHoverBrush" Color="#C8ECDE"/>
+      <SolidColorBrush x:Key="DangerBrush" Color="#BB3950"/>
+      <SolidColorBrush x:Key="BackdropBrush" Color="#66232640"/>
+      <SolidColorBrush x:Key="ToastBrush" Color="#25263C"/>
+      <SolidColorBrush x:Key="HalfHourBrush" Color="#EEEDF6"/>
+      <SolidColorBrush x:Key="TodayBrush" Color="#F8F7FF"/>
+      <SolidColorBrush x:Key="NowBrush" Color="#D8445F"/>
+      <SolidColorBrush x:Key="GhostBrush" Color="#EFE9E5FF"/>
+      <SolidColorBrush x:Key="GridDotBrush" Color="#DBDCE9"/>
+      <SolidColorBrush x:Key="PenGreenBrush" Color="#169986"/>
+      <SolidColorBrush x:Key="PenRedBrush" Color="#EC6159"/>
+      <SolidColorBrush x:Key="PenGoldBrush" Color="#F8B338"/>
+      <SolidColorBrush x:Key="PaperArtBrush" Color="#EAE8FD"/>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="SystemAccentColor">#AB9BFF</Color>
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#191C27"/>
+      <SolidColorBrush x:Key="PanelBrush" Color="#131620"/>
+      <SolidColorBrush x:Key="RaisedBrush" Color="#232737"/>
+      <SolidColorBrush x:Key="InkBrush" Color="#EEF0FC"/>
+      <SolidColorBrush x:Key="MutedBrush" Color="#AAB0CB"/>
+      <SolidColorBrush x:Key="NavigationBrush" Color="#BBC1D9"/>
+      <SolidColorBrush x:Key="FaintBrush" Color="#828BA9"/>
+      <SolidColorBrush x:Key="LineBrush" Color="#34394D"/>
+      <SolidColorBrush x:Key="SegmentBrush" Color="#10131E"/>
+      <SolidColorBrush x:Key="BrandBrush" Color="#7060D9"/>
+      <SolidColorBrush x:Key="AccentBrush" Color="#B1A5FF"/>
+      <SolidColorBrush x:Key="TintBrush" Color="#302B53"/>
+      <SolidColorBrush x:Key="SelectionBrush" Color="#35305B"/>
+      <SolidColorBrush x:Key="SelectedDateBrush" Color="#2B2848"/>
+      <SolidColorBrush x:Key="WeekendBrush" Color="#1D2030"/>
+      <SolidColorBrush x:Key="TaskBrush" Color="#393361"/>
+      <SolidColorBrush x:Key="TaskInkBrush" Color="#E4DFFF"/>
+      <SolidColorBrush x:Key="TaskHoverBrush" Color="#493E7C"/>
+      <SolidColorBrush x:Key="DoneBrush" Color="#173F3C"/>
+      <SolidColorBrush x:Key="SuccessBrush" Color="#75DDC3"/>
+      <SolidColorBrush x:Key="DoneHoverBrush" Color="#22504D"/>
+      <SolidColorBrush x:Key="DangerBrush" Color="#FF91A2"/>
+      <SolidColorBrush x:Key="BackdropBrush" Color="#A6070810"/>
+      <SolidColorBrush x:Key="ToastBrush" Color="#404664"/>
+      <SolidColorBrush x:Key="HalfHourBrush" Color="#2C3043"/>
+      <SolidColorBrush x:Key="TodayBrush" Color="#222039"/>
+      <SolidColorBrush x:Key="NowBrush" Color="#FF8197"/>
+      <SolidColorBrush x:Key="GhostBrush" Color="#EF483D80"/>
+      <SolidColorBrush x:Key="GridDotBrush" Color="#3F455F"/>
+      <SolidColorBrush x:Key="PenGreenBrush" Color="#5BD6BC"/>
+      <SolidColorBrush x:Key="PenRedBrush" Color="#FF8881"/>
+      <SolidColorBrush x:Key="PenGoldBrush" Color="#FFBF4E"/>
+      <SolidColorBrush x:Key="PaperArtBrush" Color="#282840"/>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

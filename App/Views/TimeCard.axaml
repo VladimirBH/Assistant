@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.TimeCard" x:DataType="vm:TimeCardModel" >
+  <UserControl.Styles>
+    <Style Selector="Button.slot">
+      <Setter Property="Padding" Value="7,5,4,0"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="BorderThickness" Value="3,0,0,0"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource TaskBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource TaskInkBrush}"/>
+      <Setter Property="VerticalContentAlignment" Value="Top"/>
+    </Style>
+    <Style Selector="Button.slot.done">
+      <Setter Property="Background" Value="{DynamicResource DoneBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+    </Style>
+    <Style Selector="Button.slot.categorized">
+      <Setter Property="BorderBrush" Value="{Binding Category.Brush}"/>
+      <Setter Property="BorderThickness" Value="5,0,0,0"/>
+    </Style>
+    <Style Selector="Button.slot.short">
+      <Setter Property="Padding" Value="7,0,4,0"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.slot TextBlock.title">
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="Button.slot.short TextBlock.title">
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="Button.slot.done TextBlock.title">
+      <Setter Property="TextDecorations" Value="Strikethrough"/>
+    </Style>
+    <Style Selector="Button.slot:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource TaskHoverBrush}"/>
+    </Style>
+    <Style Selector="Button.slot.done:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource DoneHoverBrush}"/>
+    </Style>
+  </UserControl.Styles>
+  <Button Classes="full slot" Classes.categorized="{Binding Categorized}" Classes.done="{Binding Slot.Entry.Done}" Classes.short="{Binding Short}"
+          Command="{Binding Edit}" CommandParameter="{Binding Selection}"
+          ToolTip.Tip="{Binding Description}" AutomationProperties.Name="{Binding Description}">
+    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="4">
+      <TextBlock Classes="title" Text="{Binding Slot.Entry.Title}" TextTrimming="CharacterEllipsis"/>
+      <TextBlock Grid.Column="1" IsVisible="{Binding Inline}" Text="{Binding DisplayTime}" FontWeight="Normal" FontSize="11"/>
+      <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Margin="0,3,0,0" IsVisible="{Binding !Short}" Text="{Binding DisplayTime}"
+                 TextTrimming="CharacterEllipsis" FontWeight="Normal" FontSize="11"/>
+    </Grid>
+  </Button>
+</UserControl>

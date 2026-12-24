@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.EditorView" x:DataType="vm:EditorViewModel" >
+  <UserControl.Styles>
+    <Style Selector="Grid#NoteFolder"><Setter Property="Grid.Column" Value="1"/></Style>
+    <Style Selector="Grid.compact Grid#NoteFolder">
+      <Setter Property="Grid.Column" Value="0"/><Setter Property="Grid.ColumnSpan" Value="2"/>
+      <Setter Property="Grid.Row" Value="1"/><Setter Property="Margin" Value="0,8,0,0"/>
+    </Style>
+    <Style Selector="WrapPanel Button">
+      <Setter Property="Margin" Value="0,0,3,3"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="WrapPanel Button.pen">
+      <Setter Property="Width" Value="34"/>
+      <Setter Property="Padding" Value="3"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="WrapPanel Button.active">
+      <Setter Property="Background" Value="{DynamicResource TintBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*" RowSpacing="10">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Button Classes="icon" Command="{Binding Back}" IsVisible="{Binding Compact}" AutomationProperties.Name="К списку"><a:Glyph Kind="left"/></Button>
+      <TextBox Grid.Column="1" Margin="4,0" Text="{Binding Title, Mode=TwoWay}" PlaceholderText="Название" FontWeight="SemiBold" FontSize="17"/>
+      <Button Grid.Column="2" Classes="icon danger" Command="{Binding Delete}" AutomationProperties.Name="Удалить"><a:Glyph Kind="trash"/></Button>
+    </Grid>
+    <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="10" IsVisible="{Binding Note}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" RowDefinitions="Auto,Auto" Classes.compact="{Binding Compact}">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <Button Classes="flat" Command="{Binding TogglePreview}" Content="{Binding ToggleLabel}"/>
+          <Button Command="{Binding Export}" Content=".md" AutomationProperties.Name="Сохранить Markdown"/>
+        </StackPanel>
+        <Grid Name="NoteFolder" ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <a:Glyph Kind="folder" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
+          <v:GroupPickerView Grid.Column="1" DataContext="{Binding Folders}"/>
+        </Grid>
+      </Grid>
+      <TextBox Grid.Row="1" IsVisible="{Binding !Preview}" Text="{Binding Body, Mode=TwoWay}" AcceptsReturn="True" TextWrapping="Wrap"
+               VerticalContentAlignment="Top" VerticalAlignment="Stretch" Padding="16" PlaceholderText="Начните писать в Markdown…"/>
+      <Border Grid.Row="1" Classes="card" Padding="16" IsVisible="{Binding Preview}">
+        <ScrollViewer><a:MarkdownPresenter Source="{Binding PreviewText}"/></ScrollViewer>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="10" IsVisible="{Binding !Note}">
+      <WrapPanel>
+        <ItemsControl ItemsSource="{Binding Pens}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:PenChoice">
+              <Button Classes="pen" Command="{Binding Choose}" AutomationProperties.Name="{Binding Color}">
+                <a:PenSwatch PenColor="{Binding Color}" Width="24" Height="24" CornerRadius="12">
+                  <a:Glyph Kind="check" Size="16" IsVisible="{Binding Selected}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </a:PenSwatch>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Classes="icon" Classes.active="{Binding Erasing}" Command="{Binding Erase}" AutomationProperties.Name="Ластик"><a:Glyph Kind="erase"/></Button>
+        <Button Classes="icon" Command="{Binding Undo}" AutomationProperties.Name="Отменить"><a:Glyph Kind="undo"/></Button>
+        <Button Classes="icon" Command="{Binding Redo}" AutomationProperties.Name="Повторить"><a:Glyph Kind="redo"/></Button>
+        <Button Classes="icon" Command="{Binding Export}" AutomationProperties.Name="Сохранить SVG"><a:Glyph Kind="export"/></Button>
+      </WrapPanel>
+      <Border Grid.Row="1" Classes="card" Background="{DynamicResource PanelBrush}">
+        <a:DrawingBoard Strokes="{Binding Strokes, Mode=TwoWay}" Color="{Binding Color}" Erasing="{Binding Erasing}"/>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.CalendarView" x:DataType="vm:CalendarViewModel" >
+  <UserControl.Styles>
+    <Style Selector="Border#Picker">
+      <Setter Property="Width" Value="274"/>
+      <Setter Property="Grid.Column" Value="1"/>
+      <Setter Property="Margin" Value="0,0,16,0"/>
+    </Style>
+    <Style Selector="Grid.compact Border#Picker">
+      <Setter Property="Width" Value="NaN"/>
+      <Setter Property="Grid.Column" Value="0"/>
+      <Setter Property="Grid.Row" Value="1"/>
+      <Setter Property="Grid.ColumnSpan" Value="3"/>
+      <Setter Property="Margin" Value="0,12,0,0"/>
+    </Style>
+    <Style Selector="TextBlock#PeriodTitle">
+      <Setter Property="FontSize" Value="21"/>
+    </Style>
+    <Style Selector="Grid.compact TextBlock#PeriodTitle">
+      <Setter Property="FontSize" Value="16"/>
+    </Style>
+    <Style Selector="Grid.compact StackPanel#Shift Button">
+      <Setter Property="Padding" Value="7,0"/>
+      <Setter Property="Height" Value="36"/>
+    </Style>
+    <Style Selector="Grid#Calendar">
+      <Setter Property="RowSpacing" Value="18"/>
+    </Style>
+    <Style Selector="Grid#Calendar.compact">
+      <Setter Property="RowSpacing" Value="11"/>
+    </Style>
+  </UserControl.Styles>
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:MonthModel"><v:MonthView/></DataTemplate>
+    <DataTemplate DataType="vm:TimelineModel"><v:TimelineView/></DataTemplate>
+  </UserControl.DataTemplates>
+  <Grid Name="Calendar" RowDefinitions="Auto,Auto,*" Classes.compact="{Binding Compact}">
+    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+      <TextBlock Text="Календарь" Classes="heading"/>
+      <Border Name="Picker" Background="{DynamicResource SegmentBrush}" CornerRadius="10" Padding="3">
+        <UniformGrid Columns="3">
+          <Button Classes="segment" Classes.active="{Binding Month}" Content="Месяц"
+                  Command="{Binding Switch}" CommandParameter="{x:Static vm:CalendarMode.Month}"/>
+          <Button Classes="segment" Classes.active="{Binding Week}" Content="Неделя"
+                  Command="{Binding Switch}" CommandParameter="{x:Static vm:CalendarMode.Week}"/>
+          <Button Classes="segment" Classes.active="{Binding Day}" Content="День"
+                  Command="{Binding Switch}" CommandParameter="{x:Static vm:CalendarMode.Day}"/>
+        </UniformGrid>
+      </Border>
+      <Button Grid.Column="2" Classes="primary" Command="{Binding Add}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <a:Glyph Kind="plus"/><TextBlock Text="{Binding AddLabel}"/>
+        </StackPanel>
+      </Button>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="4">
+      <TextBlock Name="PeriodTitle" Text="{Binding Title}" Classes="label" TextTrimming="CharacterEllipsis"/>
+      <StackPanel Name="Shift" Grid.Column="1" Orientation="Horizontal" Spacing="5">
+        <Button Command="{Binding Today}" Content="Сегодня"/>
+        <Button Classes="icon" Command="{Binding Previous}" AutomationProperties.Name="Назад"><a:Glyph Kind="left"/></Button>
+        <Button Classes="icon" Command="{Binding Next}" AutomationProperties.Name="Вперёд"><a:Glyph Kind="right"/></Button>
+      </StackPanel>
+    </Grid>
+    <ContentControl Classes="page" Grid.Row="2" Content="{Binding Period}"/>
+  </Grid>
+</UserControl>

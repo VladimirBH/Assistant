@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.TaskEditorView" x:DataType="vm:TaskEditorViewModel" >
+  <UserControl.Styles>
+    <Style Selector="TextBox.subtask">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Padding" Value="5,7"/>
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="FontSize" Value="14"/>
+    </Style>
+    <Style Selector="TextBox.subtask.done">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+    </Style>
+    <Style Selector="Button.segment"><Setter Property="FontSize" Value="13"/></Style>
+  </UserControl.Styles>
+  <Border Classes="dialog">
+    <StackPanel Spacing="11">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Classes="icon" AutomationProperties.Name="Закрыть" Command="{Binding Cancel}">
+          <a:Glyph Kind="close"/>
+        </Button>
+        <TextBlock Text="{Binding Caption}" Classes="label" FontSize="23" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <TextBox Name="TaskName" PlaceholderText="Например, встреча с командой" Text="{Binding Title, Mode=TwoWay}"/>
+      <Border Background="{DynamicResource SegmentBrush}" CornerRadius="10" Padding="3">
+        <Grid ColumnDefinitions="*,1.65*" ColumnSpacing="3">
+          <Button Classes="segment" Classes.active="{Binding !Details}" Command="{Binding ShowSchedule}" Content="Расписание"/>
+          <Button Grid.Column="1" Classes="segment" Classes.active="{Binding Details}" Command="{Binding ShowDetails}"
+                  Content="Описание и подзадачи"/>
+        </Grid>
+      </Border>
+      <StackPanel Spacing="11" IsVisible="{Binding !Details}">
+        <StackPanel Spacing="5">
+          <TextBlock Text="Дата"/>
+          <TextBox PlaceholderText="ДД.ММ.ГГГГ" Text="{Binding Date, Mode=TwoWay}"/>
+        </StackPanel>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+          <TextBlock Text="Начало"/><TextBlock Grid.Column="1" Text="Окончание"/>
+          <TextBox Grid.Row="1" PlaceholderText="ЧЧ:ММ" Text="{Binding Start, Mode=TwoWay}"/>
+          <TextBox Grid.Row="1" Grid.Column="1" PlaceholderText="ЧЧ:ММ" Text="{Binding End, Mode=TwoWay}"/>
+          <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Duration}" Classes="hint"/>
+        </Grid>
+        <StackPanel Spacing="6">
+          <TextBlock Text="Категория"/>
+          <v:GroupPickerView DataContext="{Binding Categories}"/>
+        </StackPanel>
+        <StackPanel Spacing="6">
+          <TextBlock Text="Напоминание"/>
+          <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Reminders}" SelectedIndex="{Binding Reminder, Mode=TwoWay}"/>
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Spacing="9" IsVisible="{Binding Details}">
+        <TextBlock Text="Описание" Classes="label"/>
+        <TextBox Name="TaskDescription" Text="{Binding Description, Mode=TwoWay}" AcceptsReturn="True" TextWrapping="Wrap"
+                 MinHeight="86" MaxHeight="144" VerticalContentAlignment="Top" PlaceholderText="Пояснения, ссылки, важные детали…"/>
+        <DockPanel Margin="0,3,0,0">
+          <TextBlock DockPanel.Dock="Right" Text="{Binding Progress}" Classes="label" Foreground="{DynamicResource AccentBrush}"/>
+          <TextBlock Classes="label" Text="Подзадачи"/>
+        </DockPanel>
+        <ScrollViewer Name="SubtaskScroll" MaxHeight="184" IsVisible="{Binding HasSubtasks}">
+          <ItemsControl ItemsSource="{Binding Subtasks}" Margin="0,0,6,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SubtaskDraft">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="4" MinHeight="44">
+                  <CheckBox IsChecked="{Binding Done, Mode=TwoWay}" AutomationProperties.Name="{Binding Title}"/>
+                  <TextBox Grid.Column="1" Text="{Binding Title, Mode=TwoWay}" Classes="subtask" Classes.done="{Binding Done}"
+                           VerticalAlignment="Center" TextWrapping="Wrap" PlaceholderText="Название подзадачи"/>
+                  <Button Grid.Column="2" Classes="icon" Command="{Binding Remove}" AutomationProperties.Name="Удалить подзадачу"
+                          ToolTip.Tip="Удалить подзадачу" Background="Transparent" BorderThickness="0">
+                    <a:Glyph Kind="close" Size="16" Foreground="{DynamicResource MutedBrush}"/>
+                  </Button>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+          <TextBox Name="NewSubtask" PlaceholderText="Новая подзадача" Text="{Binding NewSubtask, Mode=TwoWay}" KeyDown="OnSubtaskKeyDown"/>
+          <Button Grid.Column="1" Command="{Binding AddSubtask}" Classes="flat icon" ToolTip.Tip="Добавить подзадачу"
+                  AutomationProperties.Name="Добавить подзадачу">
+            <a:Glyph Kind="plus"/>
+          </Button>
+        </Grid>
+      </StackPanel>
+      <CheckBox Content="Задача выполнена" IsVisible="{Binding Existing}" IsChecked="{Binding Done, Mode=TwoWay}"/>
+      <TextBlock Text="{Binding Error}" IsVisible="{Binding !!Error}" Classes="hint error"/>
+      <Grid ColumnDefinitions="*,Auto">
+        <Button Classes="danger icon" Command="{Binding Delete}" IsVisible="{Binding Existing}" AutomationProperties.Name="Удалить">
+          <a:Glyph Kind="trash"/>
+        </Button>
+        <Button Grid.Column="1" Classes="primary" Command="{Binding Save}" Content="Сохранить"/>
+      </Grid>
+    </StackPanel>
+  </Border>
+</UserControl>

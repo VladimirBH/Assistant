@@ -1,0 +1,7 @@
+<Window xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.MainWindow" Title="Assistant" Icon="/Assets/assistant.png" Width="1210" Height="790" MinWidth="370" MinHeight="550"
+    WindowStartupLocation="CenterScreen">
+
+</Window>

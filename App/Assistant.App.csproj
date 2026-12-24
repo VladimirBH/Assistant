@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/assistant.png"/>
+    <AssemblyMetadata Include="YandexClientId" Value="$(YandexClientId)" Condition="'$(YandexClientId)' != ''"/>
+    <ProjectReference Include="../Core/Assistant.Core.csproj"/>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)"/>
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)"/>
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)"/>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16"/>
+    <PackageReference Include="System.Reactive" Version="6.1.0" />
+    <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.9" />
+    <PackageReference Include="Markdig" Version="1.8.0"/>
+  </ItemGroup>
+</Project>

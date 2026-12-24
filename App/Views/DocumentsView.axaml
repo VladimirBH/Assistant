@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.DocumentsView" x:DataType="vm:DocumentsViewModel" >
+  <UserControl.Styles>
+    <Style Selector="Grid#ListPane"><Setter Property="Width" Value="253"/></Style>
+    <Style Selector="Grid.compact Grid#ListPane"><Setter Property="Grid.Column" Value="1"/><Setter Property="Width" Value="NaN"/></Style>
+    <Style Selector="Grid#Columns">
+      <Setter Property="ColumnSpacing" Value="18"/>
+    </Style>
+    <Style Selector="Grid.compact Grid#Columns">
+      <Setter Property="ColumnSpacing" Value="0"/>
+    </Style>
+    <Style Selector="ContentControl#EditorPane">
+      <Setter Property="Grid.Column" Value="1"/>
+    </Style>
+    <Style Selector="Button.document">
+      <Setter Property="Padding" Value="13"/>
+      <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+    <Style Selector="Button.document.selected">
+      <Setter Property="Background" Value="{DynamicResource TintBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*" Classes.compact="{Binding Compact}">
+    <DockPanel IsVisible="{Binding ShowList}" Margin="0,0,0,16">
+      <StackPanel DockPanel.Dock="Right" Spacing="7" Orientation="Horizontal">
+        <Button IsVisible="{Binding Notes}" Classes="icon" Command="{Binding Import}" ToolTip.Tip="Импортировать Markdown" AutomationProperties.Name="Импортировать Markdown">
+          <a:Glyph Kind="import"/>
+        </Button>
+        <Button Classes="primary" Command="{Binding Create}" AutomationProperties.Name="Создать">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <a:Glyph Kind="plus"/><TextBlock Text="{Binding NewLabel}" IsVisible="{Binding !Compact}"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <TextBlock Classes="heading" Text="{Binding Heading}"/>
+    </DockPanel>
+    <Grid Grid.Row="1" Name="Columns" ColumnDefinitions="Auto,*">
+      <Grid RowDefinitions="Auto,Auto,*" Name="ListPane" IsVisible="{Binding ShowList}">
+        <Border IsVisible="{Binding Notes}" Margin="0,0,0,9"><v:GroupPickerView DataContext="{Binding Folders}"/></Border>
+        <TextBox Grid.Row="1" Margin="0,0,0,10" PlaceholderText="Поиск…" Text="{Binding Search, Mode=TwoWay}"/>
+        <TextBlock Grid.Row="2" Classes="hint" Text="{Binding EmptyMessage}"/>
+        <ScrollViewer Grid.Row="2">
+          <ItemsControl ItemsSource="{Binding Items}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:DocumentItem">
+                <Button Classes="full document" Classes.selected="{Binding Selected}" Command="{Binding Open}">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="{Binding Title}" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Caption}" Classes="hint" FontWeight="Normal" FontSize="12"/>
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+      <Border Grid.Column="1" IsVisible="{Binding ShowEmpty}" Background="{DynamicResource PanelBrush}" CornerRadius="15">
+        <StackPanel Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <v:PaperArt/>
+          <TextBlock Text="{Binding Intro}" Classes="label" FontSize="22" HorizontalAlignment="Center"/>
+          <Button Classes="primary" Command="{Binding Create}" Content="{Binding StartLabel}" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+      <ContentControl Classes="page" Name="EditorPane" Content="{Binding Editor}" IsVisible="{Binding !!Editor}">
+        <ContentControl.DataTemplates>
+          <DataTemplate DataType="vm:EditorViewModel"><v:EditorView/></DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+    </Grid>
+  </Grid>
+</UserControl>

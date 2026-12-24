@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Android/">
+    <Project Path="Android/Assistant.Android.csproj" />
+  </Folder>
+  <Folder Name="/App/">
+    <Project Path="App/Assistant.App.csproj" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="Core/Assistant.Core.csproj" />
+  </Folder>
+  <Folder Name="/Desktop/">
+    <Project Path="Desktop/Assistant.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Assistant.Tests.csproj" />
+  </Folder>
+</Solution>

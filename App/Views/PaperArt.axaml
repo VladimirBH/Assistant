@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.PaperArt" >
+  <Canvas Width="172" Height="126" HorizontalAlignment="Center">
+    <Path Data="M15 66 C15 8 118 -6 148 47 C186 111 75 131 35 103 Q15 91 15 66" Fill="{DynamicResource PaperArtBrush}"/>
+    <Path Data="M46 26 L102 14 Q111 12 113 20 L127 89 Q129 97 120 99 L63 111 Q55 113 53 104 L39 36 Q37 28 46 26" Fill="#BAB3F7"/>
+    <Path Data="M62 15 L121 22 Q129 23 128 31 L119 104 Q118 112 110 111 L51 104 Q43 103 44 95 L53 22 Q54 14 62 15" Fill="#8679E8"/>
+    <Path Data="M63 16 L120 23 Q126 24 125 31 L116 100 Q115 107 109 106 L52 99 Q46 98 47 92 L56 22 Q57 15 63 16" Fill="White"/>
+    <Path Data="M77 14 L104 17 L103 26 L76 23 Z M62 39 L72 40 L71 50 L61 49 Z M59 59 L69 60 L68 70 L58 69 Z" Fill="#6151D6"/>
+    <Path Data="M79 42 L114 46 L113 50 L78 46 Z M76 62 L105 65 L104 69 L75 66 Z M73 82 L94 84 L93 88 L72 86 Z" Fill="#CDC9F2"/>
+    <Path Data="M62 44 L65 47 L73 38 L75 40 L65 51 L60 46 Z M59 64 L62 67 L70 58 L72 60 L62 71 L57 66 Z" Fill="White"/>
+    <Path Data="M96 99 L100 84 L140 46 Q146 41 151 47 Q155 52 151 56 L111 95 Z" Fill="#FFB76D"/>
+    <Path Data="M96 99 L100 84 L111 95 Z M134 52 L139 47 L150 58 L145 63 Z" Fill="#25263C"/>
+    <Path Data="M28 25 Q29 35 39 36 Q29 37 28 47 Q27 37 17 36 Q27 35 28 25 M148 86 Q149 94 157 95 Q149 96 148 104 Q147 96 139 95 Q147 94 148 86" Fill="#6151D6"/>
+  </Canvas>
+</UserControl>

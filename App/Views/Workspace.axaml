@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Workspace" x:DataType="vm:WorkspaceViewModel" >
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:TasksViewModel"><v:TasksView/></DataTemplate>
+    <DataTemplate DataType="vm:GroupEditorViewModel"><v:GroupEditorView/></DataTemplate>
+    <DataTemplate DataType="vm:CalendarViewModel"><v:CalendarView/></DataTemplate>
+    <DataTemplate DataType="vm:DocumentsViewModel"><v:DocumentsView/></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><v:SettingsView/></DataTemplate>
+    <DataTemplate DataType="vm:TaskEditorViewModel"><v:TaskEditorView/></DataTemplate>
+    <DataTemplate DataType="vm:ConfirmationViewModel" x:DataType="vm:ConfirmationViewModel">
+      <Border Classes="dialog">
+        <StackPanel Spacing="18">
+          <TextBlock Text="Удалить запись?" Classes="label" FontSize="22"/>
+          <TextBlock Text="{Binding Title}" Classes="hint"/>
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Отмена" Command="{Binding Cancel}"/>
+            <Button Content="Удалить" Classes="danger" Command="{Binding Delete}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <Grid Background="{DynamicResource SurfaceBrush}">
+    <DockPanel IsEnabled="{Binding !Session.Dialog}">
+      <Grid DockPanel.Dock="Left" Width="214" Background="{DynamicResource PanelBrush}" IsVisible="{Binding !Compact}" RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="10" Margin="25,26,0,28">
+          <Border Background="{StaticResource LogoBrush}" Padding="6" CornerRadius="11">
+            <a:Glyph Kind="star" Size="24" Foreground="White"/>
+          </Border>
+          <TextBlock Text="Assistant" Classes="label" FontSize="21"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="16,0" Spacing="6">
+        <Button Classes="nav" Classes.active="{Binding IsTasks}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Tasks}">
+          <StackPanel Orientation="Horizontal" Spacing="13">
+            <a:Glyph Kind="tasks" Size="20"/>
+            <TextBlock Text="Мои дела" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsCalendar}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Calendar}">
+          <StackPanel Orientation="Horizontal" Spacing="13">
+            <a:Glyph Kind="calendar" Size="20"/>
+            <TextBlock Text="Календарь" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsNotes}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Notes}">
+          <StackPanel Orientation="Horizontal" Spacing="13">
+            <a:Glyph Kind="notes" Size="20"/>
+            <TextBlock Text="Заметки" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsDrawings}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Drawings}">
+          <StackPanel Orientation="Horizontal" Spacing="13">
+            <a:Glyph Kind="canvas" Size="20"/>
+            <TextBlock Text="Холсты" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav" Classes.active="{Binding IsSettings}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Settings}">
+          <StackPanel Orientation="Horizontal" Spacing="13">
+            <a:Glyph Kind="settings" Size="20"/>
+            <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Spacing="10" Margin="16,0,16,20">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <a:Glyph Kind="cloud" Foreground="{DynamicResource MutedBrush}"/>
+            <TextBlock Classes="hint" FontSize="12" Text="{Binding Settings.Summary}"/>
+          </StackPanel>
+          <Button Classes="flat" Command="{Binding Sync}" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <a:Glyph Kind="sync"/><TextBlock Text="Синхронизация"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Border DockPanel.Dock="Bottom" Background="{DynamicResource PanelBrush}" Padding="3,5" IsVisible="{Binding Compact}">
+        <UniformGrid Columns="5" Rows="1">
+        <Button Classes="nav small" Classes.active="{Binding IsTasks}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Tasks}">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <a:Glyph Kind="tasks" Size="20"/>
+            <TextBlock Text="Дела" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav small" Classes.active="{Binding IsCalendar}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Calendar}">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <a:Glyph Kind="calendar" Size="20"/>
+            <TextBlock Text="Планы" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav small" Classes.active="{Binding IsNotes}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Notes}">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <a:Glyph Kind="notes" Size="20"/>
+            <TextBlock Text="Заметки" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav small" Classes.active="{Binding IsDrawings}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Drawings}">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <a:Glyph Kind="canvas" Size="20"/>
+            <TextBlock Text="Холсты" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <Button Classes="nav small" Classes.active="{Binding IsSettings}" Command="{Binding Navigate}" CommandParameter="{x:Static vm:Section.Settings}">
+          <StackPanel Orientation="Vertical" Spacing="4">
+            <a:Glyph Kind="settings" Size="20"/>
+            <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        </UniformGrid>
+      </Border>
+      <ContentControl Classes="page main" Classes.compact="{Binding Compact}" Content="{Binding Current}"/>
+    </DockPanel>
+    <Border Background="{DynamicResource BackdropBrush}" Padding="14" IsVisible="{Binding !!Session.Dialog}">
+      <ScrollViewer>
+        <ContentControl Classes="page" Content="{Binding Session.Dialog}" VerticalAlignment="Center"/>
+      </ScrollViewer>
+    </Border>
+    <Border Background="{DynamicResource ToastBrush}" CornerRadius="10" Padding="14" IsHitTestVisible="False"
+            HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="12,12,12,80" IsVisible="{Binding !!Session.Message}">
+      <TextBlock TextWrapping="Wrap" Foreground="White" Text="{Binding Session.Message}"/>
+    </Border>
+  </Grid>
+</UserControl>

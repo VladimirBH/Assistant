@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Assistant.ViewModels" xmlns:v="using:Assistant.Views" xmlns:a="using:Assistant"
+    x:Class="Assistant.Views.TimelineView" x:DataType="vm:TimelineModel" >
+  <UserControl.Styles>
+    <Style Selector="Button.date">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Height" Value="49"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.date.selected">
+      <Setter Property="Background" Value="{DynamicResource TintBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+    </Style>
+    <Style Selector="Button.date.vertical">
+      <Setter Property="Height" Value="56"/>
+    </Style>
+    <Style Selector="StackPanel.horizontal">
+      <Setter Property="Orientation" Value="Horizontal"/>
+    </Style>
+    <Style Selector="Border.today">
+      <Setter Property="Background" Value="{DynamicResource BrandBrush}"/>
+    </Style>
+    <Style Selector="Border.today TextBlock">
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="*,Auto" RowSpacing="10">
+    <Border Classes="card">
+      <Grid Name="Sheet" ColumnDefinitions="64,*" RowDefinitions="Auto,*">
+        <Border Background="{DynamicResource PanelBrush}" IsVisible="{Binding Weekly}">
+          <a:Glyph Kind="calendar" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+        <Border Name="DayHeader" Background="{DynamicResource PanelBrush}" ClipToBounds="True">
+          <ItemsControl Name="Days" ItemsSource="{Binding Days}">
+            <ItemsControl.RenderTransform><TranslateTransform/></ItemsControl.RenderTransform>
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:DayCell">
+                <Button Classes="date" Classes.selected="{Binding Selected}" Classes.vertical="{Binding Vertical}"
+                        Command="{Binding Select}" CommandParameter="{Binding Date}">
+                  <StackPanel Classes.horizontal="{Binding !Vertical}" Spacing="3">
+                    <TextBlock Text="{Binding Label}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Width="28" Height="28" Classes.today="{Binding Today}" CornerRadius="15">
+                      <TextBlock Text="{Binding Date.Day}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+        <Border Grid.Row="1" ClipToBounds="True">
+          <Canvas Name="Ruler" VerticalAlignment="Top">
+            <Canvas.RenderTransform><TranslateTransform/></Canvas.RenderTransform>
+          </Canvas>
+        </Border>
+        <ScrollViewer Grid.Row="1" Grid.Column="1" Name="BoardScroll" HorizontalContentAlignment="Stretch" IsScrollChainingEnabled="False"/>
+      </Grid>
+    </Border>
+    <TextBlock Classes="hint" Grid.Row="1" Text="{Binding Hint}" FontSize="12"/>
+  </Grid>
+</UserControl>

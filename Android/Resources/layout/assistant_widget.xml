@@ -1,0 +1,31 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widgetRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_background" android:paddingLeft="15dp" android:paddingRight="12dp" android:paddingTop="6dp" android:paddingBottom="10dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Мои дела" android:textSize="18sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+    <TextView android:id="@+id/widgetDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#B9B0FF" android:textSize="13sp"/>
+    <TextView android:id="@+id/widgetAdd" android:layout_width="40dp" android:layout_height="40dp" android:text="+" android:contentDescription="Новая задача" android:gravity="center" android:textSize="24sp" android:textColor="#B9B0FF"/>
+  </LinearLayout>
+  <TextView android:id="@+id/widgetEmpty" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="Нет открытых задач" android:textColor="#BEC4DD" android:gravity="center" android:textSize="14sp"/>
+  <LinearLayout android:id="@+id/plan1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:id="@+id/mark1" android:layout_width="18dp" android:layout_height="wrap_content" android:text="●" android:textSize="12sp" android:textColor="#9F91FF"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+      <TextView android:id="@+id/task1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" android:textStyle="bold"/>
+      <TextView android:id="@+id/time1" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#BCC3DA" android:singleLine="true" android:ellipsize="end" android:textSize="12sp"/>
+    </LinearLayout>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/plan2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:id="@+id/mark2" android:layout_width="18dp" android:layout_height="wrap_content" android:text="●" android:textSize="12sp" android:textColor="#9F91FF"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+      <TextView android:id="@+id/task2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" android:textStyle="bold"/>
+      <TextView android:id="@+id/time2" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#BCC3DA" android:singleLine="true" android:ellipsize="end" android:textSize="12sp"/>
+    </LinearLayout>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/plan3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:id="@+id/mark3" android:layout_width="18dp" android:layout_height="wrap_content" android:text="●" android:textSize="12sp" android:textColor="#9F91FF"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+      <TextView android:id="@+id/task3" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" android:textStyle="bold"/>
+      <TextView android:id="@+id/time3" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#BCC3DA" android:singleLine="true" android:ellipsize="end" android:textSize="12sp"/>
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>
