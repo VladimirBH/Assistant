@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetTask" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="48dp" android:paddingRight="8dp">
+  <TextView android:id="@+id/widgetMark" android:layout_width="17dp" android:layout_height="wrap_content" android:text="●" android:textSize="12sp"/>
+  <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:id="@+id/widgetTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#FFFFFF" android:textSize="14sp" android:singleLine="true" android:ellipsize="end" android:textStyle="bold"/>
+    <TextView android:id="@+id/widgetTime" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#BCC3DA" android:singleLine="true" android:ellipsize="end" android:textSize="12sp"/>
+  </LinearLayout>
+</LinearLayout>

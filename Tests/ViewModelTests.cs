@@ -83,6 +83,51 @@ internal static class ViewModelTests
         check(!new Notebook(folder).Tasks.Single().HasDetails && !vm.Tasks.Days.Single().Items.Single().HasDetails,
             "Очистка описания и удаление последней подзадачи скрывают оба индикатора");
 
+        vm.Tasks.Days.Single().Items.Single().Edit.Execute(null);
+        var flexible = (TaskEditorViewModel)vm.Session.Dialog!;
+        flexible.Untimed = true;
+        flexible.Start = "ошибка";
+        flexible.End = "";
+        flexible.Reminder = 1;
+        flexible.Date = "31.02.2027";
+        flexible.Save.Execute(null);
+        check(flexible.Error != null && flexible.Untimed, "Для задачи без времени требуется корректная дата");
+        flexible.Date = DateTime.Today.ToString("dd.MM.yyyy");
+        flexible.Save.Execute(null);
+        var noTime = new Notebook(folder).Tasks.Single();
+        check(noTime.Untimed && noTime.Alert == null && noTime.Reminder == -1 && noTime.Local == DateTime.Today &&
+            vm.Tasks.Days.Single().Items.Single().Time == "Без времени", "Скрытые часы и напоминание не участвуют в сохранении");
+        check(!TimeGrid.Layout([noTime], DateTime.Today).Any() && noTime.LocalEnd == DateTime.Today.AddDays(1),
+            "Задача без времени не занимает часы и действует до конца дня");
+        var book = provider.GetRequiredService<Notebook>();
+        var tonight = WidgetAgenda.Read(book, DateTime.Today.AddHours(23)).Single();
+        check(tonight.Time == "Сегодня" && !tonight.Overdue && WidgetAgenda.Read(book, DateTime.Today.AddDays(1)).Single().Overdue,
+            "Дело без времени становится просроченным только на следующий день");
+        vm.Tasks.Days.Single().Items.Single().Edit.Execute(null);
+        flexible = (TaskEditorViewModel)vm.Session.Dialog!;
+        check(flexible.Untimed, "Повторное открытие задачи без времени");
+        flexible.Untimed = false;
+        flexible.Start = "00:00";
+        flexible.End = "00:30";
+        flexible.Save.Execute(null);
+        check(!new Notebook(folder).Tasks.Single().Untimed && vm.Tasks.Days.Single().Items.Single().Time == "00:00–00:30",
+            "Можно назначить время, включая полночь");
+
+        var many = new Notebook(Path.Combine(folder, "widget"));
+        var today = DateTime.Today;
+        Entry Dated(string title, bool untimed, int day, bool done = false) => new(Kind.Task, title) {
+            Revision = Guid.NewGuid(), Due = today.AddDays(day).AddHours(10), Untimed = untimed, Done = done };
+        many.Merge(Enumerable.Range(0, 300).Select(i => Dated("Дело " + i, true, 0))
+            .Append(Dated("Завершено", false, 0, true)));
+        var rows = WidgetAgenda.Read(many, today.AddHours(11)).ToArray();
+        check(rows.Length == 300 && rows[0].Heading == "Без времени · 300" && rows.Skip(1).All(r => r.Heading == null),
+            "Длинный список не обрезается, пустая группа скрыта");
+        many.Merge([Dated("Вчера", false, -1), Dated("Завтра", false, 1), Dated("С опозданием", true, -1)]);
+        rows = WidgetAgenda.Read(many, today.AddHours(11)).ToArray();
+        check(rows[0].Title == "Завтра" && rows[1].Title == "Вчера" && rows[1].Overdue &&
+            rows[2].Heading == "Без времени · 301" && rows[^1].Title == "С опозданием" && rows[^1].Overdue,
+            "Каждая группа показывает сначала ближайшие дела, потом просроченные");
+
         vm.Navigate.Execute(Section.Notes);
         vm.Notes.Create.Execute(null);
         var editor = vm.Notes.Editor!;

@@ -30,7 +30,7 @@
   </UserControl.Styles>
   <Grid RowDefinitions="*,Auto" RowSpacing="10">
     <Border Classes="card">
-      <Grid Name="Sheet" ColumnDefinitions="64,*" RowDefinitions="Auto,*">
+      <Grid Name="Sheet" ColumnDefinitions="64,*" RowDefinitions="Auto,Auto,*">
         <Border Background="{DynamicResource PanelBrush}" IsVisible="{Binding Weekly}">
           <a:Glyph Kind="calendar" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
         </Border>
@@ -53,12 +53,35 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
         </Border>
-        <Border Grid.Row="1" ClipToBounds="True">
+        <Border Grid.Row="1" Grid.ColumnSpan="2" IsVisible="{Binding HasUntimed}"
+                Background="{DynamicResource TintBrush}" Padding="10,4">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <TextBlock Classes="label" Text="Без времени" FontSize="12" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+            <ScrollViewer Grid.Column="1" MaxHeight="108">
+              <ItemsControl ItemsSource="{Binding Untimed}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:AgendaItem">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <CheckBox IsChecked="{Binding Done, Mode=OneWay}" Command="{Binding Toggle}" AutomationProperties.Name="{Binding Title}"/>
+                      <Button Grid.Column="1" Classes="full" Command="{Binding Edit}" MinHeight="36" Padding="2,0,6,0">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                          <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontSize="13" VerticalAlignment="Center"/>
+                          <TextBlock Grid.Column="1" Text="{Binding Time}" Classes="hint" FontSize="12" VerticalAlignment="Center"/>
+                        </Grid>
+                      </Button>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+        <Border Grid.Row="2" ClipToBounds="True">
           <Canvas Name="Ruler" VerticalAlignment="Top">
             <Canvas.RenderTransform><TranslateTransform/></Canvas.RenderTransform>
           </Canvas>
         </Border>
-        <ScrollViewer Grid.Row="1" Grid.Column="1" Name="BoardScroll" HorizontalContentAlignment="Stretch" IsScrollChainingEnabled="False"/>
+        <ScrollViewer Grid.Row="2" Grid.Column="1" Name="BoardScroll" HorizontalContentAlignment="Stretch" IsScrollChainingEnabled="False"/>
       </Grid>
     </Border>
     <TextBlock Classes="hint" Grid.Row="1" Text="{Binding Hint}" FontSize="12"/>

@@ -33,10 +33,13 @@
       </Border>
       <StackPanel Spacing="11" IsVisible="{Binding !Details}">
         <StackPanel Spacing="5">
-          <TextBlock Text="Дата"/>
+          <DockPanel>
+            <CheckBox DockPanel.Dock="Right" Name="UntimedTask" Content="Без времени" IsChecked="{Binding Untimed, Mode=TwoWay}"/>
+            <TextBlock Text="Дата" VerticalAlignment="Center"/>
+          </DockPanel>
           <TextBox PlaceholderText="ДД.ММ.ГГГГ" Text="{Binding Date, Mode=TwoWay}"/>
         </StackPanel>
-        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+        <Grid IsVisible="{Binding !Untimed}" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="5">
           <TextBlock Text="Начало"/><TextBlock Grid.Column="1" Text="Окончание"/>
           <TextBox Grid.Row="1" PlaceholderText="ЧЧ:ММ" Text="{Binding Start, Mode=TwoWay}"/>
           <TextBox Grid.Row="1" Grid.Column="1" PlaceholderText="ЧЧ:ММ" Text="{Binding End, Mode=TwoWay}"/>
@@ -46,7 +49,7 @@
           <TextBlock Text="Категория"/>
           <v:GroupPickerView DataContext="{Binding Categories}"/>
         </StackPanel>
-        <StackPanel Spacing="6">
+        <StackPanel Spacing="6" IsVisible="{Binding !Untimed}">
           <TextBlock Text="Напоминание"/>
           <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Reminders}" SelectedIndex="{Binding Reminder, Mode=TwoWay}"/>
         </StackPanel>

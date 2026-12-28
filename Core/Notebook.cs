@@ -23,14 +23,16 @@ public record Entry(Kind Kind, string Title)
     [JsonIgnore] public bool HasDetails => HasDescription || Subtasks.Length > 0;
     [JsonIgnore] public string SubtaskProgress => Subtasks.Length == 0 ? "" : $"{Subtasks.Count(s => s.Done)}/{Subtasks.Length}";
     public Stroke[] Strokes { get; init; } = [];
+    // For untimed tasks the calendar date is independent of the device time zone.
+    public bool Untimed { get; init; }
     public DateTimeOffset Due { get; init; }
     public int DurationMinutes { get; init; } = 60;
-    [JsonIgnore] public DateTime LocalEnd => Due.AddMinutes(DurationMinutes).LocalDateTime;
+    [JsonIgnore] public DateTime LocalEnd => Untimed ? Local.AddDays(1) : Due.AddMinutes(DurationMinutes).LocalDateTime;
     public int Reminder { get; init; } = -1;
     public bool Done { get; init; }
-    [JsonIgnore] public DateTime Local => Due.LocalDateTime;
+    [JsonIgnore] public DateTime Local => Untimed ? Due.Date : Due.LocalDateTime;
     [JsonIgnore] public DateTimeOffset? Alert =>
-        Kind == Kind.Task && !Done && !Deleted && Reminder >= 0 ? Due.AddMinutes(-Reminder) : null;
+        Kind == Kind.Task && !Untimed && !Done && !Deleted && Reminder >= 0 ? Due.AddMinutes(-Reminder) : null;
 }
 
 public record Snapshot(int Format, Guid Device, Entry[] Entries)
@@ -51,7 +53,7 @@ public record Snapshot(int Format, Guid Device, Entry[] Entries)
                 (e.FolderId != null && (e.Kind != Kind.Note || e.FolderId == Guid.Empty)) ||
                 e.Description == null || e.Subtasks == null ||
                 e.Subtasks.Any(step => string.IsNullOrWhiteSpace(step?.Title)) ||
-                (e.Kind != Kind.Task && e.HasDetails) ||
+                (e.Kind != Kind.Task && (e.HasDetails || e.Untimed)) ||
                 e.Strokes == null || e.Strokes.Any(l => l?.Points == null || l.Points.Count == 0 ||
                     l.Points.Any(p => p == null) || l.Width is <= 0 or > 100 ||
                     l.Color == null || !System.Text.RegularExpressions.Regex.IsMatch(l.Color, "^#[a-fA-F0-9]{6}$")) ||
@@ -87,7 +89,8 @@ public sealed class Notebook
     Snapshot current;
     public Guid Device => current.Device;
     public IEnumerable<Entry> Active => current.Entries.Where(x => !x.Deleted);
-    public IEnumerable<Entry> Tasks => Active.Where(e => e.Kind == Kind.Task).OrderBy(e => e.Due).ThenBy(e => e.Title).ThenBy(e => e.Id);
+    public IEnumerable<Entry> Tasks => Active.Where(e => e.Kind == Kind.Task).OrderBy(e => e.Local.Date)
+        .ThenBy(e => e.Untimed).ThenBy(e => e.Due).ThenBy(e => e.Title).ThenBy(e => e.Id);
     public IEnumerable<Entry> Groups(Kind kind) => Active.Where(e => e.Kind == kind)
         .Concat(kind == Kind.Category ? presets : [])
         .DistinctBy(e => e.Id).OrderBy(e => e.Title).ThenBy(e => e.Id);

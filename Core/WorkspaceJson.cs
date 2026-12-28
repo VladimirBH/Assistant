@@ -26,7 +26,7 @@ internal static class WorkspaceJson
                     nameof(Entry.Due) or nameof(Entry.DurationMinutes) or nameof(Entry.Reminder) or nameof(Entry.Done)
                         => (o, _) => ((Entry)o).Kind == Kind.Task,
                     nameof(Entry.FolderId) or nameof(Entry.CategoryId) or nameof(Entry.Color) => (_, v) => v != null,
-                    nameof(Entry.Deleted) => (_, v) => v is true,
+                    nameof(Entry.Untimed) or nameof(Entry.Deleted) => (_, v) => v is true,
                     _ => field.ShouldSerialize
                 };
             }

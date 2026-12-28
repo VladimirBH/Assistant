@@ -56,6 +56,7 @@ public sealed class TaskEditorViewModel : ViewModelBase
     public ICommand ShowDetails { get; }
     public ICommand ShowSchedule { get; }
     public ICommand AddSubtask { get; }
+    public bool Untimed { get; set => Set(ref field, value); }
     public string Date { get; set => Set(ref field, value); }
     public string Start
     {
@@ -93,6 +94,8 @@ public sealed class TaskEditorViewModel : ViewModelBase
         Categories = picker(Kind.Category, false, task?.CategoryId, () => { });
         this.saved = saved;
         var initial = startAt ?? task?.Local ?? day.AddHours(day == DateTime.Today ? Math.Min(23, DateTime.Now.Hour + 1) : 10);
+        Untimed = task?.Untimed == true;
+        if (Untimed) initial = initial.Date.AddHours(10);
         length = task?.DurationMinutes ?? minutes;
         Title = task?.Title ?? "";
         Description = task?.Description ?? "";
@@ -103,7 +106,7 @@ public sealed class TaskEditorViewModel : ViewModelBase
         foreach (var step in task?.Subtasks ?? []) Append(step);
         Date = initial.ToString("dd.MM.yyyy");
         Start = initial.ToString("HH:mm");
-        end = (startAt == null && task != null ? task.LocalEnd : initial.AddMinutes(length)).ToString("HH:mm");
+        end = (startAt == null && task != null && !Untimed ? task.LocalEnd : initial.AddMinutes(length)).ToString("HH:mm");
         Done = task?.Done == true;
         Reminder = Math.Max(0, Array.IndexOf(values, task?.Reminder ?? -1));
         Save = ReactiveCommand.Create(Submit);
@@ -147,24 +150,38 @@ public sealed class TaskEditorViewModel : ViewModelBase
         { Details = true; Error = "Введите название подзадачи или удалите пустую строку."; return; }
         AppendPending();
         if (string.IsNullOrWhiteSpace(Title)) { Error = "Введите название"; return; }
-        if (!DateTime.TryParseExact(Date?.Trim() + " " + Start?.Trim(), ["d.M.yyyy H:mm", "dd.MM.yyyy HH:mm"],
-            CultureInfo.InvariantCulture, DateTimeStyles.None, out var local) || local.Year is < 1900 or > 9998 || TimeZoneInfo.Local.IsInvalidTime(local))
-        { Details = false; Error = "Проверьте дату и время, например 24.12.2026 и 09:30"; return; }
-        if (!ParseTime(End, out var until) || until == TimeOnly.FromDateTime(local))
-        { Details = false; Error = "Укажите время окончания, отличное от начала."; return; }
-        var finish = local.Date + until.ToTimeSpan();
-        if (finish < local) finish = finish.AddDays(1);
-        if (TimeZoneInfo.Local.IsInvalidTime(finish))
-        { Details = false; Error = "Это время пропускается при смене часового пояса."; return; }
-        var elapsed = (int)(new DateTimeOffset(finish) - new DateTimeOffset(local)).TotalMinutes;
-        if (elapsed is < 1 or > 1500) { Details = false; Error = "Проверьте длительность задачи."; return; }
-        var edit = (task ?? new Entry(Kind.Task, "")) with { Title = Title.Trim(), Due = new DateTimeOffset(local),
+        if (!DateTime.TryParseExact(Date?.Trim(), "d.M.yyyy", CultureInfo.InvariantCulture,
+            DateTimeStyles.None, out var local) || local.Year is < 1900 or > 9998)
+        { Details = false; Error = "Проверьте дату, например 24.12.2026"; return; }
+        var elapsed = 60;
+        if (!Untimed && !TryInterval(ref local, out elapsed)) { Details = false; return; }
+        var edit = (task ?? new Entry(Kind.Task, "")) with { Title = Title.Trim(), Untimed = Untimed,
+            Due = Untimed ? new DateTimeOffset(local, TimeSpan.Zero) : new DateTimeOffset(local),
             Description = string.IsNullOrWhiteSpace(Description) ? "" : Description,
             Subtasks = Subtasks.Select(s => new Subtask(s.Title.Trim(), s.Done)).ToArray(),
-            CategoryId = Categories.Selected.Id, DurationMinutes = elapsed, Reminder = values[Math.Clamp(Reminder, 0, values.Length - 1)], Done = Done };
+            CategoryId = Categories.Selected.Id, DurationMinutes = elapsed,
+            Reminder = Untimed ? -1 : values[Math.Clamp(Reminder, 0, values.Length - 1)], Done = Done };
         if (edit.Alert <= DateTimeOffset.Now && (task == null || task.Alert != edit.Alert))
         { Details = false; Error = "Время напоминания уже прошло. Выберите другое."; return; }
         try { host.Save(edit); saved(local); }
         catch (Exception ex) { Error = ex.Message; }
+    }
+
+    bool TryInterval(ref DateTime local, out int elapsed)
+    {
+        elapsed = 0;
+        if (!ParseTime(Start, out var from)) { Error = "Проверьте время начала."; return false; }
+        local += from.ToTimeSpan();
+        if (TimeZoneInfo.Local.IsInvalidTime(local))
+        { Error = "Это время пропускается при смене часового пояса."; return false; }
+        if (!ParseTime(End, out var until) || until == TimeOnly.FromDateTime(local))
+        { Error = "Укажите время окончания, отличное от начала."; return false; }
+        var finish = local.Date + until.ToTimeSpan();
+        if (finish < local) finish = finish.AddDays(1);
+        if (TimeZoneInfo.Local.IsInvalidTime(finish))
+        { Error = "Это время пропускается при смене часового пояса."; return false; }
+        elapsed = (int)(new DateTimeOffset(finish) - new DateTimeOffset(local)).TotalMinutes;
+        if (elapsed is < 1 or > 1500) { Error = "Проверьте длительность задачи."; return false; }
+        return true;
     }
 }

@@ -69,7 +69,7 @@ public sealed class CalendarViewModel : ViewModelBase
         Refresh(reset: true);
     }
 
-    internal static string TimeLabel(Entry e) => $"{e.Local:HH:mm}–{e.LocalEnd:HH:mm}" +
+    internal static string TimeLabel(Entry e) => e.Untimed ? "Без времени" : $"{e.Local:HH:mm}–{e.LocalEnd:HH:mm}" +
         (e.LocalEnd.Date != e.Local.Date ? " +1" : "");
 
 
@@ -83,9 +83,10 @@ public sealed class CalendarViewModel : ViewModelBase
 
     void EditTask(Entry? task, DateTime? start, int minutes) =>
         host.Dialog = createEditor(task, start, minutes, day, local => {
+            var untimed = host.Dialog is TaskEditorViewModel { Untimed: true };
             host.Dialog = null;
             day = local.Date;
-            Refresh(local);
+            Refresh(untimed ? null : local, reset: untimed);
         });
 
     public void Refresh(DateTime? focus = null, bool reset = false)
@@ -104,7 +105,12 @@ public sealed class CalendarViewModel : ViewModelBase
             (monday.Month == sunday.Month ? $"{monday.Day}–{sunday:d MMMM}" : $"{monday:d MMM} – {sunday:d MMM}") +
             (Compact ? "" : $" {sunday.Year}");
         var last = reset ? null : Period as TimelineModel;
-        Period = new TimelineModel(Week ? monday : day, day, Week, Compact, host.Book.Tasks.ToArray(), categories,
+        var first = Week ? monday : day;
+        var end = first.AddDays(Week ? 7 : 1);
+        var tasks = host.Book.Tasks.ToLookup(t => t.Untimed);
+        var untimed = tasks[true].Where(t => t.Local >= first && t.Local < end)
+            .Select(t => Row(t, false) with { Time = t.Local.ToString("ddd, d MMM") }).ToArray();
+        Period = new TimelineModel(first, day, Week, Compact, tasks[false].ToArray(), untimed, categories,
             Enumerable.Range(0, 7).Select(i => Cell(monday.AddDays(i), [])).ToArray(), EditInterval)
         {
             ScrollHour = focus.HasValue ? Math.Max(0, focus.Value.TimeOfDay.TotalHours - 1.5) : last?.ScrollHour,
@@ -164,9 +170,10 @@ public record MonthModel(bool Compact, DayCell[] Cells, string Day, string Weekd
     public bool HasUpcoming => Upcoming.Length > 0;
     public string[] Weekdays { get; } = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 }
-public record TimelineModel(DateTime First, DateTime Selected, bool Weekly, bool Compact, Entry[] Tasks,
+public record TimelineModel(DateTime First, DateTime Selected, bool Weekly, bool Compact, Entry[] Tasks, AgendaItem[] Untimed,
     IReadOnlyDictionary<Guid, GroupOption> Categories, DayCell[] Days, ICommand Edit)
 {
+    public bool HasUntimed => Untimed.Length > 0;
     public double? ScrollHour { get; set; }
     public double? WeekOffset { get; set; }
     public string Hint => Compact ? "Нажмите для создания · Удерживайте для переноса"

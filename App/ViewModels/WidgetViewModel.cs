@@ -36,7 +36,9 @@ public sealed class WidgetViewModel : ViewModelBase, IDisposable
 
     internal void Update()
     {
-        Rows = WidgetAgenda.Read(host.Book, DateTime.Now, 6).Select(item => new WidgetRow(
+        // Android renders its own native collection without desktop commands.
+        if (OperatingSystem.IsAndroid()) return;
+        Rows = WidgetAgenda.Read(host.Book, DateTime.Now).Select(item => new WidgetRow(
             item, Ui.B(item.Color), ReactiveCommand.Create(() => Complete(item.Revision)),
             ReactiveCommand.Create(() => ActivateRequested?.Invoke(item.Revision, false)))).ToArray();
         Notify(nameof(Empty), nameof(Today));

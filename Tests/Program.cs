@@ -620,6 +620,22 @@ try
     Click("Сохранить");
     var late = new Notebook(plan.Folder).Tasks.Single(t => t.Title == "Поздний звонок");
     Check(late.DurationMinutes == 30 && late.LocalEnd.Date == DateTime.Today.AddDays(1), "Точное время окончания на следующий день");
+    Click("Задача");
+    Find<TextBox>().First().Text = "Купить продукты";
+    Click("Без времени");
+    Check(Times().All(t => !t.IsEffectivelyVisible) && !Has("Напоминание"), "Флажок скрывает поля времени и напоминания");
+    Capture("task-untimed");
+    Click("Сохранить");
+    Check(Has("Купить продукты") && Has("Без времени"), "Дело без времени над часовой сеткой дня");
+    Capture("day-untimed");
+    Click("Купить продукты");
+    Check(Find<CheckBox>().Single(b => b.Name == "UntimedTask").IsChecked == true,
+        "Открытие задачи без времени из календаря");
+    Escape();
+    var allRows = WidgetAgenda.Read(new Notebook(plan.Folder), DateTime.Now).ToArray();
+    Check(allRows.Length > 10 && allRows.Count(row => row.Heading != null) == 2 &&
+        allRows[0].Heading!.StartsWith("Со временем") && allRows[^1].Heading == "Без времени · 1" &&
+        allRows[^1].Title == "Купить продукты", "Виджет группирует все открытые задачи без ограничения количества");
     window.Close();
     wide.Dispose();
     using var narrow = new WorkspaceLifetime(planRoot.GetRequiredService<IServiceScopeFactory>());
@@ -631,6 +647,8 @@ try
     Click("Планы");
     Check(Has(DateTime.Today.ToString("d MMMM yyyy")), "Запомнен последний вид календаря");
     Click("Неделя");
+    Check(Has("Купить продукты"), "Дело без времени видно на неделе после перезапуска");
+    Capture("week-untimed");
     var viewer = Find<ScrollViewer>().Single(v => v.Content is Panel { Name: "TimeBoard" });
     var before = viewer.Offset;
     var target = before.X < 200 ? -1 : 1;

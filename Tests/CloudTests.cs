@@ -48,7 +48,7 @@ internal static class CloudTests
             Reset();
             check(Sync(local) == new SyncReport(0,0) && remote.Writes.Count + remote.Reads.Count == 0,
                 name + " · повторный запуск без GET и PUT файлов");
-            local.Save(new Entry(Kind.Task, "Созвон") { Due = DateTimeOffset.Now, Description = "Проверить повестку",
+            local.Save(new Entry(Kind.Task, "Созвон") { Due = new DateTimeOffset(2027, 2, 1, 0, 0, 0, TimeSpan.FromHours(12)), Untimed = true, Description = "Проверить повестку",
                 Subtasks = [new("Забронировать зал", true), new("Отправить ссылку")] });
             Sync(local);
             check(remote.Writes.SequenceEqual([index]), name + " · изменение задачи обновляет только индекс");
@@ -65,6 +65,8 @@ internal static class CloudTests
             remote.FailPath = null;
             Sync(second);
             var received = new Notebook(directory + "-remote").Tasks.Single();
+            check(received.Untimed && received.Local == new DateTime(2027, 2, 1) && received.Alert == null,
+                name + " · дата задачи без времени сохраняется при смене часового пояса");
             check(received.Description == "Проверить повестку" && received.SubtaskProgress == "1/2" &&
                 received.Subtasks[1].Title == "Отправить ссылку", name + " · передача описания и состояния подзадач");
             check(second.Active.Single(x => x.Id == note.Id).FolderId == old.Id, name + " · прерванный перенос не теряет запись");

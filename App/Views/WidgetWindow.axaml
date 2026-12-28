@@ -28,18 +28,22 @@
       <ItemsControl ItemsSource="{Binding Rows}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:WidgetRow">
-            <Border Classes="card" Margin="0,0,4,6" Padding="10,6" CornerRadius="10">
-              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
-                <CheckBox Command="{Binding Complete}" AutomationProperties.Name="{Binding Item.Title}"/>
-                <Button Grid.Column="1" Classes="full" Command="{Binding Edit}">
-                  <StackPanel Spacing="2">
-                    <TextBlock Text="{Binding Item.Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
-                    <TextBlock Classes="hint" Classes.late="{Binding Item.Overdue}" Text="{Binding Item.Time}" FontWeight="Normal" FontSize="12"/>
-                  </StackPanel>
-                </Button>
-                <Border Grid.Column="2" Width="10" Height="10" CornerRadius="5" Background="{Binding Brush}"/>
-              </Grid>
-            </Border>
+            <StackPanel>
+              <TextBlock Classes="label" IsVisible="{Binding !!Item.Heading}" Text="{Binding Item.Heading}" Margin="2,2,0,7"
+                         Foreground="{DynamicResource AccentBrush}" FontSize="13"/>
+              <Border Classes="card" Margin="0,0,4,6" Padding="10,6" CornerRadius="10">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                  <CheckBox Command="{Binding Complete}" AutomationProperties.Name="{Binding Item.Title}"/>
+                  <Button Grid.Column="1" Classes="full" Command="{Binding Edit}">
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding Item.Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                      <TextBlock Classes="hint" Classes.late="{Binding Item.Overdue}" Text="{Binding Item.Time}" FontWeight="Normal" FontSize="12"/>
+                    </StackPanel>
+                  </Button>
+                  <Border Grid.Column="2" Width="10" Height="10" CornerRadius="5" Background="{Binding Brush}"/>
+                </Grid>
+              </Border>
+            </StackPanel>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>

@@ -33,7 +33,7 @@ public static class TimeGrid
         var tomorrow = date.AddDays(1);
         var pending = new List<TimeBlock>();
         var ends = new List<int>();
-        foreach (var task in tasks.Where(x => x.Kind == Kind.Task && !x.Deleted &&
+        foreach (var task in tasks.Where(x => x.Kind == Kind.Task && !x.Untimed && !x.Deleted &&
                      x.Local < tomorrow && x.LocalEnd > date).OrderBy(x => x.Local).ThenByDescending(x => x.DurationMinutes))
         {
             int from = Math.Max(0, (int)(task.Local - date).TotalMinutes);
